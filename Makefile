@@ -110,7 +110,7 @@ AZURE_RESOURCE_GROUP ?= kaito-dogfood
 
 .PHONY: az-patch-install-autoindexer-helm-e2e
 az-patch-install-autoindexer-helm-e2e: ## Install Kaito AutoIndexer Helm chart for e2e tests and set Azure client env vars and settings in Helm values.
-	az aks get-credentials --name $(AZURE_CLUSTER_NAME) --resource-group $(AZURE_RESOURCE_GROUP)
+	az aks get-credentials --name $(AZURE_CLUSTER_NAME) --resource-group $(AZURE_RESOURCE_GROUP) --overwrite-existing --admin
 
 	yq -i '(.image.repository)                                              = "$(REGISTRY)/$(AUTOINDEXER_IMAGE_NAME)"' ./charts/kaito/autoindexer/values.yaml
 	yq -i '(.image.tag)                                                     = "latest"'                                ./charts/kaito/autoindexer/values.yaml
