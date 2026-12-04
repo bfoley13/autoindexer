@@ -9,7 +9,7 @@ const (
 	DefaultTestEmbeddingModelID  = "BAAI/bge-small-en-v1.5"
 	DefaultTestContextWindowSize = 16000
 	DefaultTestURL               = "http://test-inference.kaito-system.svc.cluster.local/v1/chat/completions"
-	DefaultCPUInstanceType       = "Standard_DS4_v2"
+	DefaultCPUInstanceType       = "Standard_D8_v4"
 	DefaultGPUInstanceType       = "Standard_NC24ads_A100_v4"
 )
 

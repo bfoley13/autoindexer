@@ -93,7 +93,7 @@ runs:
           az aks create  --name "${{ env.CLUSTER_NAME }}" --resource-group "${{ env.CLUSTER_NAME }}" \
           --location "${{ env.REGION }}" --attach-acr "${{ env.CLUSTER_NAME }}" \
           --kubernetes-version "${{ env.K8S_VERSION }}" --generate-ssh-keys --node-provisioning-mode Auto \
-          --enable-managed-identity --enable-workload-identity --enable-oidc-issuer --node-vm-size Standard_DS2_v2 \
+          --enable-managed-identity --enable-workload-identity --enable-oidc-issuer --node-vm-size Standard_D2d_v4 \
           --enable-aad -o none
 
     - name: Create node pool for RAG workloads
@@ -104,7 +104,7 @@ runs:
             --resource-group "${{ env.CLUSTER_NAME }}" \
             --cluster-name "${{ env.CLUSTER_NAME }}" \
             --name ragpool \
-            -s Standard_DS4_v2 \
+            -s Standard_D8_v4 \
             -c 1 \
             --labels apps=autoindexer-rag
 
