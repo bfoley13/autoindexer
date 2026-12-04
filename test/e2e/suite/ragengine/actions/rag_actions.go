@@ -135,7 +135,7 @@ func StartPortForward(ragEngineName, ragEngineNamespace string, localPort int) t
 			testContext.PortForwarder = pf
 			go func() {
 				logger.Info("Starting port forwarding to RAG Engine", "ragEngine", ragEngineName)
-				if err := testContext.PortForwarder.ForwardPorts(); err != nil {
+				if err := pf.ForwardPorts(); err != nil {
 					logger.Error("port forwarding to rag engine failed", "error", err)
 				}
 				logger.Info("Port forwarding to RAG Engine ended", "ragEngine", ragEngineName)
