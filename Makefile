@@ -1,5 +1,5 @@
 CONTROLLER_GEN ?= $(LOCALBIN)/controller-gen
-CONTROLLER_TOOLS_VERSION ?= v0.15.0
+CONTROLLER_TOOLS_VERSION ?= v0.20.1
 
 .PHONY: localbin
 localbin: $(LOCALBIN) ## Create folder for installing local binaries.
