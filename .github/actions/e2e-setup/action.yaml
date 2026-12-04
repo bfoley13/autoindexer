@@ -8,7 +8,7 @@ inputs:
   region:
     description: "the azure location to run the e2e test in"
     required: false
-    default: "eastus"
+    default: "westus2"
   k8s_version:
     description: "the kubernetes version for the aks cluster"
     required: false
@@ -42,7 +42,7 @@ runs:
         echo "REGION=${{ env.REGION }}" >> $GITHUB_ENV
         echo "K8S_VERSION=${{ env.K8S_VERSION }}" >> $GITHUB_ENV
       env:
-        REGION: eastus
+        REGION: ${{ inputs.region }}
         K8S_VERSION: ${{ inputs.k8s_version }}
 
     - name: Set up Go 1.26
